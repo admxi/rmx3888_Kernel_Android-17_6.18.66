@@ -1,0 +1,13 @@
+.config
+*.o
+*.o.d
+*.cmd
+out/
+*.dtb
+*.dtbo
+vmlinux
+vmlinux.o
+.tmp_*
+Module.symvers
+modules.order
+__pycache__/

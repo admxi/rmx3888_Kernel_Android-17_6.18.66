@@ -1,0 +1,51 @@
+name: build-rmx3888-6.18.66
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 安装构建依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang lld llvm bc bison flex \
+            libssl-dev libelf-dev libdw-dev dwarves cpio rsync zstd ccache
+
+      - name: ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: cc-${{ github.sha }}
+          restore-keys: cc-
+
+      - name: 编译 GKI Image + dtb
+        run: |
+          export CC="ccache clang"
+          ccache --max-size=3G
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
+            gki_defconfig
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
+            Image dtbs
+          ls -lh arch/arm64/boot/Image
+          ls -lh arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: rmx3888-6.18.66-${{ github.run_number }}
+          path: |
+            arch/arm64/boot/Image
+            arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
+            vmlinux
+            .config
+          if-no-files-found: error
+          retention-days: 30
