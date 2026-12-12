@@ -32,6 +32,10 @@ jobs:
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             gki_defconfig
+          # Ubuntu 24.04 自带 pahole 1.25 尚不支持 BTF per-CPU 变量重定位，
+          # 先关闭 BTF 以便产出可启动 Image；BTF 待升级 dwarves 后恢复。
+          scripts/config --disable DEBUG_INFO_BTF
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             Image dtbs
