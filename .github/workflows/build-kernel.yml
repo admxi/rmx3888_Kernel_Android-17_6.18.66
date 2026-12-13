@@ -48,6 +48,11 @@ jobs:
           ls -lh arch/arm64/boot/Image
           ls -lh arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
 
+      - name: 编译 OPPO vendor 模块
+        run: |
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" M=drivers/oplus modules
+          find drivers/oplus -name '*.ko' -exec ls -lh {} \;
+
       - name: 打包 boot.img（header v4）
         run: |
           mkdir -p bootimg && cd bootimg
@@ -74,5 +79,6 @@ jobs:
             vmlinux
             .config
             boot-rmx3888-6.18.66.img
+            drivers/oplus/**/*.ko
           if-no-files-found: error
           retention-days: 30
