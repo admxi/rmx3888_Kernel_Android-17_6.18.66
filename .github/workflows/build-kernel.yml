@@ -42,9 +42,9 @@ jobs:
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             gki_defconfig
-          # RMX3888 显示链路：上游 MSM DRM + 自写 panel 驱动
-          scripts/config --module DRM_MSM --module DRM_PANEL_RMX3888 \
-                         --module OPLUS_VIBRATOR_AW8697
+          # RMX3888 平台配置：SM8650 基础设施 + 显示链路 + vendor 驱动
+          scripts/kconfig/merge_config.sh -m .config arch/arm64/configs/rmx3888.fragment
+          scripts/config --module DRM_PANEL_RMX3888 --module OPLUS_VIBRATOR_AW8697
           # sm8650 用 4nm DSI PHY（在 dsi_phy_7nm.c 内），裁掉老平台 PHY
           scripts/config --disable DRM_MSM_DSI_28NM_PHY \
                          --disable DRM_MSM_DSI_20NM_PHY \
