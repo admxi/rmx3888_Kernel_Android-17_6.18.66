@@ -11,3 +11,7 @@ vmlinux.o
 Module.symvers
 modules.order
 __pycache__/
+vendor_dlkm.img
+*.ko
+boot-*.img
+bootimg/
