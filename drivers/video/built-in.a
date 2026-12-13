@@ -1,0 +1,19 @@
+!<thin>
+//                                              124       `
+cmdline.o/
+nomodeset.o/
+hdmi.o/
+backlight/backlight.o/
+display_timing.o/
+videomode.o/
+of_display_timing.o/
+of_videomode.o/
+
+/0              0           0     0     644     10568     `
+/11             0           0     0     644     7472      `
+/24             0           0     0     644     175712    `
+/32             0           0     0     644     200552    `
+/55             0           0     0     644     7000      `
+/73             0           0     0     644     7856      `
+/86             0           0     0     644     72168     `
+/107            0           0     0     644     52872     `

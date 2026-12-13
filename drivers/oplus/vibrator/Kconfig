@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+config OPLUS_VIBRATOR_AW8697
+	tristate "OPPO AW8697 haptic driver"
+	depends on I2C
+	help
+	  OPPO/Realme haptic feedback driver for AW8697/AW8692x.

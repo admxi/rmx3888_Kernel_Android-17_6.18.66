@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: GPL-2.0-only
+menu "OPPO/Realme vendor drivers"
+
+source "drivers/oplus/vibrator/Kconfig"
+
+endmenu
