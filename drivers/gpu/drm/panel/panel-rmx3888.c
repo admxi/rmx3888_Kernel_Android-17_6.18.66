@@ -157,6 +157,21 @@ static const struct rmx3888_dcs_cmd rmx3888_off_cmds[] = {
 	{ .dtype = 0x05, .delay_ms = 120, .len = 1, .data = { 0x10 } },
 };
 
+
+/*
+ * DSC 配置（对应 dtbo 的 qcom,mdss-dsc-* 参数）。
+ * 其余 RC 参数由 msm DSI 的 dsi_populate_dsc_params() 自动计算。
+ */
+static struct drm_dsc_config rmx3888_dsc = {
+	.bits_per_pixel		= 8,
+	.bits_per_component	= 10,
+	.slice_width		= 632,
+	.slice_height		= 20,
+	.dsc_version_major	= 1,
+	.dsc_version_minor	= 2,
+	.block_pred_enable	= 1,
+};
+
 struct rmx3888_panel {
 	struct drm_panel panel;
 	struct mipi_dsi_device *dsi;
@@ -338,6 +353,7 @@ static int rmx3888_panel_probe(struct mipi_dsi_device *dsi)
 	 */
 	dsi->lanes = 4;
 	dsi->format = MIPI_DSI_FMT_RGB888;
+	dsi->dsc = &rmx3888_dsc;
 	dsi->mode_flags = MIPI_DSI_MODE_VIDEO_BURST |
 			  MIPI_DSI_MODE_NO_EOT_PACKET |
 			  MIPI_DSI_CLOCK_NON_CONTINUOUS;

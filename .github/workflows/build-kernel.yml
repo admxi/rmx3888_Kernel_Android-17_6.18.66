@@ -42,6 +42,11 @@ jobs:
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             gki_defconfig
+          # RMX3888 显示链路：上游 MSM DRM + 自写 panel 驱动
+          scripts/config --module DRM_MSM --module DRM_PANEL_RMX3888 \
+                         --module OPLUS_VIBRATOR_AW8697
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
+          grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=' .config
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             Image dtbs
@@ -52,9 +57,11 @@ jobs:
         run: |
           make ARCH=arm64 LLVM=1 modules_prepare
           make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/oplus modules
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/gpu/drm/msm modules
           make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/gpu/drm/panel modules
           find drivers/oplus drivers/gpu/drm/panel -name '*.ko' -exec ls -lh {} \;
-          ./tools/mk-vendor-dlkm.sh drivers/oplus vendor_dlkm.img
+          SIZE_MB=128 ./tools/mk-vendor-dlkm.sh drivers/oplus \
+            drivers/gpu/drm/msm drivers/gpu/drm/panel vendor_dlkm.img
 
       - name: 打包 boot.img（header v4）
         run: |
@@ -84,6 +91,7 @@ jobs:
             boot-rmx3888-6.18.66.img
             drivers/oplus/**/*.ko
             drivers/gpu/drm/panel/panel-rmx3888.ko
+            drivers/gpu/drm/msm/msm.ko
             vendor_dlkm.img
           if-no-files-found: error
           retention-days: 30

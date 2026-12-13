@@ -7,16 +7,27 @@
 # 产物: vendor_dlkm.img（默认 64 MiB，可按需调整）
 set -euo pipefail
 
-SRC="${1:?用法: $0 <模块目录> [输出镜像]}"
-OUT="${2:-vendor_dlkm.img}"
+SRCS=("$@")
+[ ${#SRCS[@]} -ge 1 ] || { echo "用法: $0 <模块目录...> [输出镜像]"; exit 1; }
+# 最后一个参数若是 .img 则视为输出
+if [[ "${SRCS[-1]}" == *.img ]]; then
+    OUT="${SRCS[-1]}"
+    unset 'SRCS[-1]'
+else
+    OUT="vendor_dlkm.img"
+fi
+SRC="${SRCS[0]}"
+
 SIZE_MB="${SIZE_MB:-64}"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
 
 echo "==> 收集模块: $SRC"
-find "$SRC" -name '*.ko' -print0 | xargs -0 -r cp -t "$STAGE"
+for d in "${SRCS[@]}"; do
+    find "$d" -name '*.ko' -print0 | xargs -0 -r cp -t "$STAGE"
+done
 COUNT=$(find "$STAGE" -name '*.ko' | wc -l)
-[ "$COUNT" -gt 0 ] || { echo "错误: $SRC 下没有 .ko"; exit 1; }
+[ "$COUNT" -gt 0 ] || { echo "错误: 没有找到 .ko"; exit 1; }
 echo "    共 $COUNT 个模块"
 
 # modules.dep 由 depmod 生成（需要内核版本目录结构）
