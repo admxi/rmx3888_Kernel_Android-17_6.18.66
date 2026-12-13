@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq clang lld llvm bc bison flex \
-            libssl-dev libelf-dev libdw-dev dwarves cpio rsync zstd ccache
+            libssl-dev libelf-dev libdw-dev dwarves cpio rsync zstd ccache cmake libbpf-dev zlib1g-dev
 
       - name: ccache
         uses: actions/cache@v4
@@ -25,6 +25,15 @@ jobs:
           key: cc-${{ github.sha }}
           restore-keys: cc-
 
+      - name: 构建 pahole 1.27（恢复 BTF 支持）
+        run: |
+          git clone --depth 1 --branch v1.27 https://github.com/acmel/dwarves.git
+          cd dwarves
+          cmake -DCMAKE_BUILD_TYPE=Release -D__LIB=lib . > /dev/null
+          make -j"$(nproc)" > /dev/null
+          sudo make install > /dev/null
+          pahole --version
+
       - name: 编译 GKI Image + dtb
         run: |
           export CC="ccache clang"
@@ -32,15 +41,28 @@ jobs:
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             gki_defconfig
-          # Ubuntu 24.04 自带 pahole 1.25 尚不支持 BTF per-CPU 变量重定位，
-          # 先关闭 BTF 以便产出可启动 Image；BTF 待升级 dwarves 后恢复。
-          scripts/config --disable DEBUG_INFO_BTF
-          make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             Image dtbs
           ls -lh arch/arm64/boot/Image
           ls -lh arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
+
+      - name: 打包 boot.img（header v4）
+        run: |
+          git clone --depth 1 https://github.com/aosp-mirror/platform_system_tools_mkbootimg.git
+          mkdir -p bootimg && cd bootimg
+          # 空 ramdisk（v4 header 允许 ramdisk_size=0；真机刷写需替换为 GKI ramdisk）
+          : > ramdisk.img
+          python3 ../platform_system_tools_mkbootimg/mkbootimg.py \
+            --kernel ../arch/arm64/boot/Image \
+            --ramdisk ramdisk.img \
+            --header_version 4 \
+            --os_version 17.0.0 --os_patch_level 2026-12 \
+            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom" \
+            --output boot.img
+          ls -lh boot.img
+          python3 ../platform_system_tools_mkbootimg/unpack_bootimg.py --boot_img boot.img | head -20
+          cp boot.img ../boot-rmx3888-6.18.66.img
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
@@ -51,5 +73,6 @@ jobs:
             arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
             vmlinux
             .config
+            boot-rmx3888-6.18.66.img
           if-no-files-found: error
           retention-days: 30
