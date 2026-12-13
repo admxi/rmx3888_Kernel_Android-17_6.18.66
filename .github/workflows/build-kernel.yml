@@ -22,7 +22,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.ccache
-          key: cc-${{ github.sha }}
+          key: cc-v1
           restore-keys: cc-
 
       - name: 构建 pahole 1.27（恢复 BTF 支持）
@@ -32,6 +32,7 @@ jobs:
           cmake -DCMAKE_BUILD_TYPE=Release -D__LIB=lib . > /dev/null
           make -j"$(nproc)" > /dev/null
           sudo make install > /dev/null
+          sudo ldconfig
           pahole --version
 
       - name: 编译 GKI Image + dtb
