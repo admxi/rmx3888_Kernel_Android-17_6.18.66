@@ -57,6 +57,7 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <trace/events/skb.h>
+#include <trace/hooks/net.h>
 #include "udp_impl.h"
 
 static void udpv6_destruct_sock(struct sock *sk)
@@ -579,6 +580,8 @@ try_again:
 	err = copied;
 	if (flags & MSG_TRUNC)
 		err = ulen;
+
+	trace_android_rvh_udpv6_recvmsg(sk, msg, len, flags);
 
 	skb_consume_udp(sk, skb, peeking ? -err : err);
 	return err;

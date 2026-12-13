@@ -102,9 +102,13 @@ DECLARE_RESTRICTED_HOOK(android_rvh_udp_recvmsg,
 DECLARE_RESTRICTED_HOOK(android_rvh_udpv6_sendmsg,
 	TP_PROTO(struct sock *sk, struct msghdr *msg, size_t len),
 	TP_ARGS(sk, msg, len), 1);
+/*
+ * 6.18.66 从 proto->recvmsg 接口移除了 addr_len 参数，
+ * 这里同步去掉，避免 hook 与调用点签名不一致。
+ */
 DECLARE_RESTRICTED_HOOK(android_rvh_udpv6_recvmsg,
-	TP_PROTO(struct sock *sk, struct msghdr *msg, size_t len, int flags, int *addr_len),
-	TP_ARGS(sk, msg, len, flags, addr_len), 1);
+	TP_PROTO(struct sock *sk, struct msghdr *msg, size_t len, int flags),
+	TP_ARGS(sk, msg, len, flags), 1);
 struct sk_buff;
 DECLARE_RESTRICTED_HOOK(android_rvh_tcp_select_window,
 	TP_PROTO(struct sock *sk, u32 *new_win), TP_ARGS(sk, new_win), 1);
