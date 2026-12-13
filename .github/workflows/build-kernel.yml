@@ -45,6 +45,12 @@ jobs:
           # RMX3888 显示链路：上游 MSM DRM + 自写 panel 驱动
           scripts/config --module DRM_MSM --module DRM_PANEL_RMX3888 \
                          --module OPLUS_VIBRATOR_AW8697
+          # sm8650 用 4nm DSI PHY（在 dsi_phy_7nm.c 内），裁掉老平台 PHY
+          scripts/config --disable DRM_MSM_DSI_28NM_PHY \
+                         --disable DRM_MSM_DSI_20NM_PHY \
+                         --disable DRM_MSM_DSI_28NM_8960_PHY \
+                         --disable DRM_MSM_DSI_14NM_PHY \
+                         --disable DRM_MSM_DSI_10NM_PHY
           make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
           grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=' .config
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
