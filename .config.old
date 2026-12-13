@@ -2232,6 +2232,12 @@ CONFIG_VCPU_STALL_DETECTOR=m
 # end of Misc devices
 
 #
+# OPPO/Realme vendor drivers
+#
+CONFIG_OPLUS_VIBRATOR_AW8697=m
+# end of OPPO/Realme vendor drivers
+
+#
 # SCSI device support
 #
 CONFIG_SCSI_MOD=y
@@ -8652,4 +8658,4 @@ CONFIG_ARCH_USE_MEMTEST=y
 # end of Kernel hacking
 
 CONFIG_IO_URING_ZCRX=y
-CONFIG_OPLUS_VIBRATOR_AW8697=m
+CONFIG_DRM_PANEL_RMX3888=m

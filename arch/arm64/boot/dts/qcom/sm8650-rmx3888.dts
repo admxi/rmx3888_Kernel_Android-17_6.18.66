@@ -611,11 +611,10 @@
 
 	panel@0 {
 		/*
-		 * TODO(port): RMX3888 使用 OPPO 定制 AMOLED 面板，
-		 * 其 panel 驱动尚需从 OPPO 6.1 vendor 树前移到 6.18。
-		 * 当前沿用上游 vtdr6130 驱动仅用于点亮验证。
+		 * RMX3888 面板驱动：drivers/gpu/drm/panel/panel-rmx3888.c
+		 * 骨架已就位（时序/电源/4-lane DSI），DDIC 初始化序列待补。
 		 */
-		compatible = "visionox,vtdr6130";
+		compatible = "realme,rmx3888-panel";
 		reg = <0>;
 
 		reset-gpios = <&tlmm 133 GPIO_ACTIVE_LOW>;
