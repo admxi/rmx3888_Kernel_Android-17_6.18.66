@@ -50,8 +50,11 @@ jobs:
 
       - name: 编译 OPPO vendor 模块
         run: |
-          make ARCH=arm64 LLVM=1 -j"$(nproc)" M=drivers/oplus modules
-          find drivers/oplus -name '*.ko' -exec ls -lh {} \;
+          make ARCH=arm64 LLVM=1 modules_prepare
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/oplus modules
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/gpu/drm/panel modules
+          find drivers/oplus drivers/gpu/drm/panel -name '*.ko' -exec ls -lh {} \;
+          ./tools/mk-vendor-dlkm.sh drivers/oplus vendor_dlkm.img
 
       - name: 打包 boot.img（header v4）
         run: |
@@ -80,5 +83,7 @@ jobs:
             .config
             boot-rmx3888-6.18.66.img
             drivers/oplus/**/*.ko
+            drivers/gpu/drm/panel/panel-rmx3888.ko
+            vendor_dlkm.img
           if-no-files-found: error
           retention-days: 30

@@ -1,1 +1,1 @@
-vibrator/aw8697_haptic/haptic_feedback.o
+./haptic_feedback.o
