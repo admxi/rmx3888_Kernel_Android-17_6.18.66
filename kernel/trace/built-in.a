@@ -1,0 +1,60 @@
+!<thin>
+//                                              474       `
+trace_clock.o/
+ring_buffer.o/
+trace.o/
+trace_output.o/
+trace_seq.o/
+trace_stat.o/
+trace_printk.o/
+pid_list.o/
+tracing_map.o/
+trace_sched_switch.o/
+trace_nop.o/
+blktrace.o/
+trace_events.o/
+trace_export.o/
+trace_event_perf.o/
+trace_events_filter.o/
+trace_events_trigger.o/
+trace_eprobe.o/
+trace_events_synth.o/
+trace_events_hist.o/
+bpf_trace.o/
+trace_kprobe.o/
+error_report-traces.o/
+power-traces.o/
+rpm-traces.o/
+trace_dynevent.o/
+trace_probe.o/
+trace_btf.o/
+trace_uprobe.o/
+/0              0           0     0     644     106968    `
+/15             0           0     0     644     549304    `
+/30             0           0     0     644     879560    `
+/39             0           0     0     644     307152    `
+/55             0           0     0     644     101496    `
+/68             0           0     0     644     225312    `
+/82             0           0     0     644     228040    `
+/98             0           0     0     644     224800    `
+/110            0           0     0     644     256024    `
+/125            0           0     0     644     249744    `
+/147            0           0     0     644     201840    `
+/160            0           0     0     644     7376      `
+/172            0           0     0     644     449096    `
+/188            0           0     0     644     228592    `
+/204            0           0     0     644     232256    `
+/224            0           0     0     644     310744    `
+/247            0           0     0     644     301592    `
+/271            0           0     0     644     279592    `
+/287            0           0     0     644     329048    `
+/309            0           0     0     644     484648    `
+/330            0           0     0     644     587376    `
+/343            0           0     0     644     413960    `
+/359            0           0     0     644     212872    `
+/382            0           0     0     644     336744    `
+/398            0           0     0     644     244832    `
+/412            0           0     0     644     229664    `
+/430            0           0     0     644     331216    `
+/445            0           0     0     644     97152     `
+/458            0           0     0     644     412760    `

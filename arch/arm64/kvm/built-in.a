@@ -1,0 +1,137 @@
+!<thin>
+//                                              1094      `
+../../../virt/kvm/kvm_main.o/
+../../../virt/kvm/eventfd.o/
+../../../virt/kvm/binary_stats.o/
+../../../virt/kvm/vfio.o/
+../../../virt/kvm/coalesced_mmio.o/
+../../../virt/kvm/irqchip.o/
+../../../virt/kvm/dirty_ring.o/
+../../../virt/kvm/guest_memfd.o/
+arm.o/
+mmu.o/
+mmio.o/
+psci.o/
+hypercalls.o/
+pvtime.o/
+inject_fault.o/
+va_layout.o/
+handle_exit.o/
+config.o/
+guest.o/
+debug.o/
+reset.o/
+sys_regs.o/
+stacktrace.o/
+vgic-sys-reg-v3.o/
+fpsimd.o/
+pkvm.o/
+arch_timer.o/
+trng.o/
+vmid.o/
+emulate-nested.o/
+nested.o/
+at.o/
+vgic/vgic.o/
+vgic/vgic-init.o/
+vgic/vgic-irqfd.o/
+vgic/vgic-v2.o/
+vgic/vgic-v3.o/
+vgic/vgic-v4.o/
+vgic/vgic-mmio.o/
+vgic/vgic-mmio-v2.o/
+vgic/vgic-mmio-v3.o/
+vgic/vgic-kvm-device.o/
+vgic/vgic-its.o/
+vgic/vgic-debug.o/
+vgic/vgic-v3-nested.o/
+vgic/vgic-v5.o/
+iommu.o/
+pmu-emul.o/
+pmu.o/
+pauth.o/
+ptdump.o/
+hyp_events.o/
+hyp_trace.o/
+hyp/vhe/timer-sr.o/
+hyp/vhe/sysreg-sr.o/
+hyp/vhe/debug-sr.o/
+hyp/vhe/switch.o/
+hyp/vhe/tlb.o/
+hyp/vgic-v3-sr.o/
+hyp/aarch32.o/
+hyp/vgic-v2-cpuif-proxy.o/
+hyp/entry.o/
+hyp/fpsimd.o/
+hyp/hyp-entry.o/
+hyp/exception.o/
+hyp/nvhe/kvm_nvhe.o/
+hyp/pgtable.o/
+
+/0              0           0     0     644     739688    `
+/30             0           0     0     644     277960    `
+/59             0           0     0     644     207728    `
+/93             0           0     0     644     287424    `
+/119            0           0     0     644     238128    `
+/155            0           0     0     644     243200    `
+/184            0           0     0     644     239488    `
+/216            0           0     0     644     269432    `
+/249            0           0     0     644     747696    `
+/256            0           0     0     644     516792    `
+/263            0           0     0     644     255400    `
+/271            0           0     0     644     253432    `
+/279            0           0     0     644     262728    `
+/293            0           0     0     644     254704    `
+/303            0           0     0     644     286824    `
+/319            0           0     0     644     33976     `
+/332            0           0     0     644     377208    `
+/347            0           0     0     644     331456    `
+/357            0           0     0     644     336640    `
+/366            0           0     0     644     269440    `
+/375            0           0     0     644     263632    `
+/384            0           0     0     644     887240    `
+/396            0           0     0     644     210768    `
+/410            0           0     0     644     273432    `
+/429            0           0     0     644     252168    `
+/439            0           0     0     644     426944    `
+/447            0           0     0     644     419512    `
+/461            0           0     0     644     225336    `
+/469            0           0     0     644     28048     `
+/477            0           0     0     644     363392    `
+/495            0           0     0     644     351680    `
+/505            0           0     0     644     317144    `
+/511            0           0     0     644     313120    `
+/524            0           0     0     644     281904    `
+/542            0           0     0     644     237776    `
+/561            0           0     0     644     260376    `
+/577            0           0     0     644     287408    `
+/593            0           0     0     644     276232    `
+/609            0           0     0     644     283696    `
+/627            0           0     0     644     260480    `
+/648            0           0     0     644     298840    `
+/669            0           0     0     644     296280    `
+/693            0           0     0     644     382920    `
+/710            0           0     0     644     260768    `
+/729            0           0     0     644     288432    `
+/752            0           0     0     644     211072    `
+/768            0           0     0     644     292016    `
+/777            0           0     0     644     382120    `
+/789            0           0     0     644     256888    `
+/796            0           0     0     644     248688    `
+/805            0           0     0     644     271064    `
+/815            0           0     0     644     271776    `
+/829            0           0     0     644     288320    `
+/842            0           0     0     644     3960      `
+/862            0           0     0     644     418488    `
+/883            0           0     0     644     251680    `
+/903            0           0     0     644     482312    `
+/921            0           0     0     644     256032    `
+/936            0           0     0     644     303480    `
+/954            0           0     0     644     222880    `
+/969            0           0     0     644     243888    `
+/996            0           0     0     644     5544      `
+/1009           0           0     0     644     2872      `
+/1023           0           0     0     644     33656     `
+/1040           0           0     0     644     245952    `
+/1057           0           0     0     644     6526080   `
+/1078           0           0     0     644     339104    `

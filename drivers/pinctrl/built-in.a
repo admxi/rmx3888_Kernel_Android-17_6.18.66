@@ -1,0 +1,22 @@
+!<thin>
+//                                              174       `
+core.o/
+pinctrl-utils.o/
+pinmux.o/
+pinconf.o/
+pinconf-generic.o/
+devicetree.o/
+pinctrl-single.o/
+tegra/pinctrl-tegra.o/
+tegra/pinctrl-tegra234.o/
+tegra/pinctrl-tegra-xusb.o/
+/0              0           0     0     644     263992    `
+/8              0           0     0     644     125040    `
+/25             0           0     0     644     161152    `
+/35             0           0     0     644     128288    `
+/46             0           0     0     644     146600    `
+/65             0           0     0     644     135928    `
+/79             0           0     0     644     212488    `
+/97             0           0     0     644     159584    `
+/120            0           0     0     644     194104    `
+/146            0           0     0     644     194792    `
