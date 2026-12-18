@@ -387,8 +387,17 @@ __setup("nowatchdog", nowatchdog_setup);
 
 static int __init nosoftlockup_setup(char *str)
 {
+#ifdef CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC
+	/*
+	 * 调试内核：设备 vendor cmdline 自带 nosoftlockup，
+	 * 这里忽略它，保证锁死能触发 panic 并写入 pstore。
+	 */
+	pr_info("nosoftlockup ignored (CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=y)\n");
+	return 1;
+#else
 	watchdog_softlockup_user_enabled = 0;
 	return 1;
+#endif
 }
 __setup("nosoftlockup", nosoftlockup_setup);
 

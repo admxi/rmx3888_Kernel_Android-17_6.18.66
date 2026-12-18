@@ -764,6 +764,12 @@ static int ramoops_probe(struct platform_device *pdev)
 		goto fail_out;
 	}
 
+	pr_info("ramoops: phys=0x%llx size=0x%zx record=0x%zx console=0x%zx ftrace=0x%zx pmsg=0x%zx memtype=%u\n",
+		(unsigned long long)pdata->mem_address, (size_t)pdata->mem_size,
+		(size_t)pdata->record_size, (size_t)pdata->console_size,
+		(size_t)pdata->ftrace_size, (size_t)pdata->pmsg_size,
+		pdata->mem_type);
+
 	if (pdata->record_size && !is_power_of_2(pdata->record_size))
 		pdata->record_size = rounddown_pow_of_two(pdata->record_size);
 	if (pdata->console_size && !is_power_of_2(pdata->console_size))
