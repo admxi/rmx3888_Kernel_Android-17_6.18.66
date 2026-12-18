@@ -1,1 +1,1 @@
-./aw8697.o
+vibrator/aw8697_haptic/aw8697.o

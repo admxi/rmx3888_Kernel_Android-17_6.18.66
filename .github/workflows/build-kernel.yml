@@ -82,7 +82,7 @@ jobs:
             --ramdisk ramdisk.img \
             --header_version 4 \
             --os_version 17.0.0 --os_patch_level 2026-12 \
-            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom" \
+            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom panic=10 oops=panic" \
             --output boot.img
           ls -lh boot.img
           python3 ../tools/unpack_bootimg.py --boot_img boot.img | head -20
