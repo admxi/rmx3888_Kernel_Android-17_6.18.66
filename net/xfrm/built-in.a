@@ -1,0 +1,35 @@
+!<thin>
+//                                              256       `
+xfrm_policy.o/
+xfrm_state.o/
+xfrm_hash.o/
+xfrm_input.o/
+xfrm_output.o/
+xfrm_sysctl.o/
+xfrm_replay.o/
+xfrm_device.o/
+xfrm_nat_keepalive.o/
+xfrm_proc.o/
+xfrm_algo.o/
+xfrm_user.o/
+xfrm_ipcomp.o/
+xfrm_interface_core.o/
+xfrm_interface_bpf.o/
+xfrm_state_bpf.o/
+
+/0              0           0     0     644     599296    `
+/15             0           0     0     644     578792    `
+/29             0           0     0     644     92688     `
+/42             0           0     0     644     376120    `
+/56             0           0     0     644     364456    `
+/71             0           0     0     644     279592    `
+/86             0           0     0     644     295800    `
+/101            0           0     0     644     328664    `
+/116            0           0     0     644     309216    `
+/138            0           0     0     644     279056    `
+/151            0           0     0     644     300296    `
+/164            0           0     0     644     506088    `
+/177            0           0     0     644     313472    `
+/192            0           0     0     644     396592    `
+/215            0           0     0     644     293096    `
+/237            0           0     0     644     289800    `
