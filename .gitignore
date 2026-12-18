@@ -15,3 +15,11 @@ vendor_dlkm.img
 *.ko
 boot-*.img
 bootimg/
+*.a
+*.tmp
+*.mod
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+.tmp_vmlinux*
