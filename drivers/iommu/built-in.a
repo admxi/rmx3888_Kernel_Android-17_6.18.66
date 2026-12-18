@@ -1,0 +1,45 @@
+!<thin>
+//                                              452       `
+arm/arm-smmu/qcom_iommu.o/
+arm/arm-smmu/arm-smmu.o/
+arm/arm-smmu/arm-smmu-impl.o/
+arm/arm-smmu/arm-smmu-nvidia.o/
+arm/arm-smmu/arm-smmu-qcom.o/
+arm/arm-smmu-v3/arm-smmu-v3.o/
+arm/arm-smmu-v3/arm-smmu-v3-common-lib.o/
+arm/arm-smmu-v3/arm-smmu-v3-common.o/
+iommu.o/
+iommu-pages.o/
+iommu-traces.o/
+iommu-sysfs.o/
+dma-iommu.o/
+io-pgtable.o/
+io-pgtable-arm-v7s.o/
+io-pgtable-arm.o/
+io-pgtable-arm-kernel.o/
+iova.o/
+of_iommu.o/
+iommu-sva.o/
+pkvm-pviommu.o/
+
+/0              0           0     0     644     187448    `
+/27             0           0     0     644     275160    `
+/52             0           0     0     644     142976    `
+/82             0           0     0     644     153112    `
+/114            0           0     0     644     184832    `
+/144            0           0     0     644     306608    `
+/175            0           0     0     644     8152      `
+/217            0           0     0     644     199104    `
+/255            0           0     0     644     368840    `
+/264            0           0     0     644     127576    `
+/279            0           0     0     644     254136    `
+/295            0           0     0     644     131880    `
+/310            0           0     0     644     281480    `
+/323            0           0     0     644     124280    `
+/337            0           0     0     644     159080    `
+/359            0           0     0     644     163840    `
+/377            0           0     0     644     132328    `
+/402            0           0     0     644     167776    `
+/410            0           0     0     644     142576    `
+/422            0           0     0     644     153720    `
+/435            0           0     0     644     154392    `

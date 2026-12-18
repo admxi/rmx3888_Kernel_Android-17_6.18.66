@@ -1,0 +1,108 @@
+!<thin>
+//                                              700       `
+sock.o/
+request_sock.o/
+skbuff.o/
+datagram.o/
+stream.o/
+scm.o/
+gen_stats.o/
+gen_estimator.o/
+net_namespace.o/
+secure_seq.o/
+flow_dissector.o/
+sysctl_net_core.o/
+dev.o/
+dev_api.o/
+dev_addr_lists.o/
+dst.o/
+netevent.o/
+neighbour.o/
+rtnetlink.o/
+utils.o/
+link_watch.o/
+filter.o/
+sock_diag.o/
+dev_ioctl.o/
+tso.o/
+sock_reuseport.o/
+fib_notifier.o/
+xdp.o/
+flow_offload.o/
+gro.o/
+netdev-genl.o/
+netdev-genl-gen.o/
+gso.o/
+net-sysfs.o/
+hotdata.o/
+netdev_rx_queue.o/
+netdev_queues.o/
+page_pool.o/
+page_pool_user.o/
+net-procfs.o/
+fib_rules.o/
+net-traces.o/
+selftests.o/
+ptp_classifier.o/
+netprio_cgroup.o/
+netclassid_cgroup.o/
+dst_cache.o/
+gro_cells.o/
+skmsg.o/
+sock_map.o/
+bpf_sk_storage.o/
+of_net.o/
+devmem.o/
+/0              0           0     0     644     720920    `
+/8              0           0     0     644     274720    `
+/24             0           0     0     644     820696    `
+/34             0           0     0     644     373016    `
+/46             0           0     0     644     284792    `
+/56             0           0     0     644     333728    `
+/63             0           0     0     644     268896    `
+/76             0           0     0     644     273680    `
+/93             0           0     0     644     388512    `
+/110            0           0     0     644     293656    `
+/124            0           0     0     644     415736    `
+/142            0           0     0     644     328616    `
+/161            0           0     0     644     1286560   `
+/168            0           0     0     644     257448    `
+/179            0           0     0     644     327816    `
+/197            0           0     0     644     332784    `
+/204            0           0     0     644     8888      `
+/216            0           0     0     644     554232    `
+/229            0           0     0     644     651600    `
+/242            0           0     0     644     285056    `
+/251            0           0     0     644     294400    `
+/265            0           0     0     644     922976    `
+/275            0           0     0     644     311280    `
+/288            0           0     0     644     358280    `
+/301            0           0     0     644     276848    `
+/308            0           0     0     644     336496    `
+/326            0           0     0     644     254784    `
+/342            0           0     0     644     386640    `
+/349            0           0     0     644     317760    `
+/365            0           0     0     644     370448    `
+/372            0           0     0     644     368392    `
+/387            0           0     0     644     214952    `
+/406            0           0     0     644     280504    `
+/413            0           0     0     644     519304    `
+/426            0           0     0     644     264240    `
+/437            0           0     0     644     283984    `
+/456            0           0     0     644     233360    `
+/473            0           0     0     644     358440    `
+/486            0           0     0     644     316752    `
+/504            0           0     0     644     286016    `
+/518            0           0     0     644     366760    `
+/531            0           0     0     644     992816    `
+/545            0           0     0     644     348288    `
+/558            0           0     0     644     273488    `
+/576            0           0     0     644     287424    `
+/594            0           0     0     644     273064    `
+/615            0           0     0     644     289008    `
+/628            0           0     0     644     288176    `
+/641            0           0     0     644     431832    `
+/650            0           0     0     644     424448    `
+/662            0           0     0     644     333736    `
+/680            0           0     0     644     274192    `
+/690            0           0     0     644     358296    `

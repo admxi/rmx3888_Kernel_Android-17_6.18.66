@@ -1,0 +1,10 @@
+!<thin>
+//                                              68        `
+virtio.o/
+virtio_ring.o/
+virtio_anchor.o/
+virtio_balloon_hyp_ops.o/
+/0              0           0     0     644     162872    `
+/10             0           0     0     644     241920    `
+/25             0           0     0     644     114104    `
+/42             0           0     0     644     99176     `

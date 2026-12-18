@@ -1,0 +1,87 @@
+!<thin>
+//                                              808       `
+tty_io.o/
+n_tty.o/
+tty_ioctl.o/
+tty_ldisc.o/
+tty_buffer.o/
+tty_port.o/
+tty_mutex.o/
+tty_ldsem.o/
+tty_baudrate.o/
+tty_jobctrl.o/
+n_null.o/
+pty.o/
+tty_audit.o/
+sysrq.o/
+hvc/hvc_dcc.o/
+hvc/hvc_console.o/
+serial/serial_core.o/
+serial/serial_base_bus.o/
+serial/serial_ctrl.o/
+serial/serial_port.o/
+serial/earlycon.o/
+serial/8250/8250_core.o/
+serial/8250/8250_platform.o/
+serial/8250/8250_port.o/
+serial/8250/8250_dma.o/
+serial/8250/8250_dwlib.o/
+serial/8250/8250_pcilib.o/
+serial/8250/8250_early.o/
+serial/8250/8250_dw.o/
+serial/8250/8250_fsl.o/
+serial/8250/8250_of.o/
+serial/8250/8250_pci.o/
+serial/8250/8250_pericom.o/
+serial/amba-pl011.o/
+serial/qcom_geni_serial.o/
+serial/samsung_tty.o/
+serial/sprd_serial.o/
+serial/tegra-tcu.o/
+serial/serial_mctrl_gpio.o/
+serdev/core.o/
+serdev/serdev-ttyport.o/
+ttynull.o/
+
+/0              0           0     0     644     375472    `
+/10             0           0     0     644     225312    `
+/19             0           0     0     644     187088    `
+/32             0           0     0     644     179576    `
+/45             0           0     0     644     152512    `
+/59             0           0     0     644     180664    `
+/71             0           0     0     644     125248    `
+/84             0           0     0     644     140280    `
+/97             0           0     0     644     119456    `
+/113            0           0     0     644     166704    `
+/128            0           0     0     644     118144    `
+/138            0           0     0     644     194056    `
+/145            0           0     0     644     142512    `
+/158            0           0     0     644     288168    `
+/167            0           0     0     644     132240    `
+/182            0           0     0     644     177936    `
+/201            0           0     0     644     441224    `
+/223            0           0     0     644     144568    `
+/249            0           0     0     644     126232    `
+/271            0           0     0     644     146056    `
+/293            0           0     0     644     143656    `
+/312            0           0     0     644     192088    `
+/337            0           0     0     644     162072    `
+/366            0           0     0     644     330392    `
+/391            0           0     0     644     166216    `
+/415            0           0     0     644     153456    `
+/441            0           0     0     644     147504    `
+/468            0           0     0     644     140968    `
+/494            0           0     0     644     207000    `
+/517            0           0     0     644     145144    `
+/541            0           0     0     644     181864    `
+/564            0           0     0     644     296624    `
+/588            0           0     0     644     158816    `
+/616            0           0     0     644     327064    `
+/637            0           0     0     644     238464    `
+/664            0           0     0     644     274040    `
+/686            0           0     0     644     214272    `
+/708            0           0     0     644     145472    `
+/728            0           0     0     644     148640    `
+/756            0           0     0     644     160248    `
+/771            0           0     0     644     138008    `
+/796            0           0     0     644     125152    `
