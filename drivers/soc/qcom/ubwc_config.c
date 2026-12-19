@@ -269,6 +269,11 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
 	{ .compatible = "qcom,sm8450", .data = &sm8350_data, },
 	{ .compatible = "qcom,sm8550", .data = &sm8550_data, },
 	{ .compatible = "qcom,sm8650", .data = &sm8550_data, },
+	/* ABL 会把 dtbo 根节点的 generic compatible（qcom,pineapple*）覆盖到运行时根节点；
+	 * 主线 UBWC 表只认 qcom,sm8650，导致 DPU 探测报 "Couldn't find UBWC config data" 黑屏。
+	 * 这两个名字与 SM8650/Pineapple 同源 UBWC 配置，保留兼容入口。 */
+	{ .compatible = "qcom,pineapple", .data = &sm8550_data, },
+	{ .compatible = "qcom,pineapplep", .data = &sm8550_data, },
 	{ .compatible = "qcom,sm8750", .data = &sm8750_data, },
 	{ .compatible = "qcom,x1e80100", .data = &x1e80100_data, },
 	{ .compatible = "qcom,x1p42100", .data = &x1e80100_data, },
