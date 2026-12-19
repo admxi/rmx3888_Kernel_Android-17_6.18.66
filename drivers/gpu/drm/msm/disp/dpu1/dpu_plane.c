@@ -16,10 +16,12 @@
 #include <drm/drm_damage_helper.h>
 #include <drm/drm_framebuffer.h>
 #include <drm/drm_gem_atomic_helper.h>
+#include <drm/drm_panic.h>
 
 #include <linux/soc/qcom/ubwc.h>
 
 #include "msm_drv.h"
+#include "msm_gem.h"
 #include "dpu_kms.h"
 #include "dpu_hw_sspp.h"
 #include "dpu_hw_util.h"
@@ -1698,6 +1700,56 @@ static const struct drm_plane_funcs dpu_plane_funcs = {
 		.format_mod_supported = dpu_plane_format_mod_supported,
 };
 
+#ifdef CONFIG_DRM_PANIC
+/*
+ * DRM panic 需要驱动提供当前正在扫描的缓冲。DPU primary plane 的
+ * plane->state->fb 就是当前 scanout；DRM_CLIENT_LOG 创建的 dumb buffer
+ * 是 linear 单平面，且 msm_gem_object 已 pin 住 pages（可能也有 vaddr）。
+ */
+static int dpu_plane_get_scanout_buffer(struct drm_plane *plane,
+					struct drm_scanout_buffer *sb)
+{
+	struct drm_plane_state *state = plane->state;
+	struct drm_framebuffer *fb;
+	struct msm_gem_object *msm_obj;
+
+	if (!state || !state->fb)
+		return -EINVAL;
+
+	fb = state->fb;
+
+	if (fb->format->num_planes != 1 ||
+	    fb->modifier != DRM_FORMAT_MOD_LINEAR || !fb->obj[0])
+		return -EINVAL;
+
+	msm_obj = to_msm_bo(fb->obj[0]);
+
+	if (msm_obj->vaddr) {
+		iosys_map_set_vaddr(&sb->map[0],
+				    (void *)((u8 *)msm_obj->vaddr + fb->offsets[0]));
+	} else if (msm_obj->pages && fb->offsets[0] == 0) {
+		sb->pages = msm_obj->pages;
+	} else {
+		return -EINVAL;
+	}
+
+	sb->format = fb->format;
+	sb->width = fb->width;
+	sb->height = fb->height;
+	sb->pitch[0] = fb->pitches[0];
+
+	return 0;
+}
+
+static const struct drm_plane_helper_funcs dpu_plane_primary_helper_funcs = {
+	.prepare_fb = dpu_plane_prepare_fb,
+	.cleanup_fb = dpu_plane_cleanup_fb,
+	.atomic_check = dpu_plane_atomic_check,
+	.atomic_update = dpu_plane_atomic_update,
+	.get_scanout_buffer = dpu_plane_get_scanout_buffer,
+};
+#endif /* CONFIG_DRM_PANIC */
+
 static const struct drm_plane_helper_funcs dpu_plane_helper_funcs = {
 		.prepare_fb = dpu_plane_prepare_fb,
 		.cleanup_fb = dpu_plane_cleanup_fb,
@@ -1800,7 +1852,12 @@ struct drm_plane *dpu_plane_init(struct drm_device *dev,
 	if (IS_ERR(plane))
 		return plane;
 
-	drm_plane_helper_add(plane, &dpu_plane_helper_funcs);
+#ifdef CONFIG_DRM_PANIC
+	if (type == DRM_PLANE_TYPE_PRIMARY)
+		drm_plane_helper_add(plane, &dpu_plane_primary_helper_funcs);
+	else
+#endif
+		drm_plane_helper_add(plane, &dpu_plane_helper_funcs);
 
 	DPU_DEBUG("%s created for pipe:%u id:%u\n", plane->name,
 					pipe, plane->base.id);

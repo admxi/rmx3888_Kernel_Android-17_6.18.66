@@ -19,7 +19,7 @@ KERNEL="$(realpath "$KERNEL")"
 OUT="$(realpath -m "$OUT")"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-CMD="console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic softlockup_panic=1 hardlockup_panic=1 panic_on_warn=1 initcall_debug printk.time=1 pstore.backend=ramoops"
+CMD="console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic softlockup_panic=1 hardlockup_panic=1 panic_on_warn=1 initcall_debug printk.time=1 pstore.backend=ramoops drm.panic_screen=kmsg"
 if [ -n "$RADDR" ]; then
     CMD="$CMD ramoops.mem_address=$RADDR ramoops.mem_size=0x240000 ramoops.record_size=0 ramoops.console_size=0x40000 ramoops.pmsg_size=0x200000 ramoops.mem_type=2"
 fi
