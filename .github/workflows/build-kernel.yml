@@ -61,6 +61,16 @@ jobs:
             Image dtbs
           ls -lh arch/arm64/boot/Image
           ls -lh arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
+          python3 - <<'PY'
+          import subprocess
+          dtb = 'arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb'
+          txt = subprocess.check_output(['scripts/dtc/dtc', '-I', 'dtb', '-O', 'dts', dtb],
+                                        stderr=subprocess.DEVNULL).decode()
+          assert 'qcom,board-id' in txt and '__symbols__' in txt
+          for sym in ('L13B', 'sde_dsi_active', 'soc'):
+              assert f'{sym} = "/rmx3888-dtbo-symbols/' in txt, sym
+          print('rmx3888 dtb: board-id + dtbo placeholder symbols OK')
+          PY
 
       - name: 编译 OPPO vendor 模块
         run: |
