@@ -274,6 +274,9 @@ static const struct of_device_id qcom_ubwc_configs[] __maybe_unused = {
 	 * 这两个名字与 SM8650/Pineapple 同源 UBWC 配置，保留兼容入口。 */
 	{ .compatible = "qcom,pineapple", .data = &sm8550_data, },
 	{ .compatible = "qcom,pineapplep", .data = &sm8550_data, },
+	{ .compatible = "qcom,pineapple-mtp", .data = &sm8550_data, },
+	{ .compatible = "qcom,pineapplep-mtp", .data = &sm8550_data, },
+	{ .compatible = "qcom,mtp", .data = &sm8550_data, },
 	{ .compatible = "qcom,sm8750", .data = &sm8750_data, },
 	{ .compatible = "qcom,x1e80100", .data = &x1e80100_data, },
 	{ .compatible = "qcom,x1p42100", .data = &x1e80100_data, },
