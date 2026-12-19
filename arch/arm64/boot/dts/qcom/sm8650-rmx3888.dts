@@ -30,6 +30,9 @@
 
 	chosen {
 		stdout-path = "serial0:115200n8";
+		/* ABL 会以 DTB chosen/bootargs 生成内核命令行；与 boot.img 头 cmdline 保持同值，
+		 * 避免镜像头 cmdline 被 ABL 忽略时丢失 console=drm_log / pstore / panic 参数。 */
+		bootargs = "console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic softlockup_panic=1 hardlockup_panic=1 panic_on_warn=1 initcall_debug printk.time=1 pstore.backend=ramoops drm.panic_screen=kmsg";
 	};
 
 	pmic-glink {
