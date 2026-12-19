@@ -47,7 +47,7 @@ jobs:
             gki_defconfig
           # RMX3888 平台配置：SM8650 基础设施 + 显示链路 + vendor 驱动
           scripts/kconfig/merge_config.sh -m .config arch/arm64/configs/rmx3888.fragment
-          scripts/config --module DRM_PANEL_RMX3888 --module OPLUS_VIBRATOR_AW8697
+          scripts/config --enable DRM_PANEL_RMX3888 --module OPLUS_VIBRATOR_AW8697
           # sm8650 用 4nm DSI PHY（在 dsi_phy_7nm.c 内），裁掉老平台 PHY
           scripts/config --disable DRM_MSM_DSI_28NM_PHY \
                          --disable DRM_MSM_DSI_20NM_PHY \
@@ -55,7 +55,7 @@ jobs:
                          --disable DRM_MSM_DSI_14NM_PHY \
                          --disable DRM_MSM_DSI_10NM_PHY
           make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
-          grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=' .config
+          grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=|CONFIG_DRM_CLIENT_LOG=|CONFIG_DRM_CLIENT_DEFAULT_LOG=|CONFIG_SM_GCC_8650=|CONFIG_SM_DISPCC_8550=' .config
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             Image dtbs
@@ -65,12 +65,10 @@ jobs:
       - name: 编译 OPPO vendor 模块
         run: |
           make ARCH=arm64 LLVM=1 modules_prepare
+          # msm/panel-rmx3888 已改为内置（见 fragment），这里只剩 OPPO 振动等 vendor 模块
           make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/oplus modules
-          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/gpu/drm/msm modules
-          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/gpu/drm/panel modules
-          find drivers/oplus drivers/gpu/drm/panel -name '*.ko' -exec ls -lh {} \;
-          SIZE_MB=128 ./tools/mk-vendor-dlkm.sh drivers/oplus \
-            drivers/gpu/drm/msm drivers/gpu/drm/panel vendor_dlkm.img
+          find drivers/oplus -name '*.ko' -exec ls -lh {} \;
+          SIZE_MB=128 ./tools/mk-vendor-dlkm.sh drivers/oplus vendor_dlkm.img
 
       - name: 打包 boot.img（header v4）
         run: |
@@ -82,11 +80,18 @@ jobs:
             --ramdisk ramdisk.img \
             --header_version 4 \
             --os_version 17.0.0 --os_patch_level 2026-12 \
-            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom panic=10 oops=panic" \
+            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic" \
             --output boot.img
           ls -lh boot.img
           python3 ../tools/unpack_bootimg.py --boot_img boot.img | head -20
           cp boot.img ../boot-rmx3888-6.18.66.img
+
+      - name: 打包 vendor_boot.img（6.18 RMX3888 DTB）
+        run: |
+          ./tools/mk-vendor-boot-img.sh \
+            arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb \
+            vendor_boot-rmx3888-6.18.66.img
+          python3 tools/unpack_bootimg.py --boot_img vendor_boot-rmx3888-6.18.66.img | head -25
 
       - name: 上传产物
         uses: actions/upload-artifact@v4
@@ -98,9 +103,8 @@ jobs:
             vmlinux
             .config
             boot-rmx3888-6.18.66.img
+            vendor_boot-rmx3888-6.18.66.img
             drivers/oplus/**/*.ko
-            drivers/gpu/drm/panel/panel-rmx3888.ko
-            drivers/gpu/drm/msm/msm.ko
             vendor_dlkm.img
           if-no-files-found: error
           retention-days: 30

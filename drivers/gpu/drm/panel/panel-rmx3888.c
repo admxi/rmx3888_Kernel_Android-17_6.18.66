@@ -272,9 +272,23 @@ static int rmx3888_panel_unprepare(struct drm_panel *panel)
 static int rmx3888_panel_enable(struct drm_panel *panel)
 {
 	struct rmx3888_panel *ctx = to_rmx3888_panel(panel);
+	int ret;
 
-	/* 背光由 backlight 子系统控制，这里只保证面板已出图 */
-	return mipi_dsi_dcs_set_display_on(ctx->dsi);
+	ret = mipi_dsi_dcs_set_display_on(ctx->dsi);
+	if (ret < 0)
+		return ret;
+
+	/*
+	 * 复位后面板默认亮度是 0，不设亮度屏幕就是黑的，首屏内核日志看不到。
+	 * 面板是 12-bit 亮度，DCS 0x51 用大端写 0x0fff 拉满；以后接 backlight
+	 * 子系统时再改成按用户设置下发。
+	 */
+	ret = mipi_dsi_dcs_set_display_brightness_large(ctx->dsi, 0x0fff);
+	if (ret < 0)
+		dev_warn(&ctx->dsi->dev, "set display brightness failed: %d\n",
+			 ret);
+
+	return 0;
 }
 
 static int rmx3888_panel_disable(struct drm_panel *panel)
