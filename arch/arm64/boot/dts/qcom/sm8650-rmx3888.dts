@@ -22,7 +22,7 @@
 	compatible = "realme,rmx3888", "qcom,sm8650";
 	/* 原厂 RMX3888 (enzo/pineapple MTP) dtbo 的板型身份；ABL 按它校验/选择 dtbo */
 	qcom,msm-id = <557 0x10000>, <557 0x20000>, <577 0x10000>, <577 0x20000>;
-	qcom,board-id = <8 0>;
+	qcom,board-id = <0 0>;
 
 	aliases {
 		serial0 = &uart15;
@@ -954,6 +954,25 @@
  * 才能在这里补回 batt-therm / pm8550_gpio03_usr / oplus_thermal_ipa
  * 三个 thermal zone（原始定义见 enzo_overlay_common.dtsi）。
  */
+
+/*
+ * pstore/ramoops 固定区：原厂 6.1 dmesg 实测
+ *   OF: reserved mem: 0x0000000bffdbf000..0x0000000bffffefff (2304 KiB) ramoops_region
+ *   ramoops: using 0x240000@0xbffdbf000, ecc: 0
+ * 原厂 DTB 只给 alloc-ranges（由 memblock 动态分配），主线 reserved-memory 需要 reg；
+ * 这里显式固定到原厂同一物理地址/布局，6.18 panic 后重启回原厂 6.1 也能读到
+ * /sys/fs/pstore/console-ramoops-0（原厂 init 会拷到 /data/debugging/last_kmsg.txt）。
+ */
+&reserved_memory {
+	ramoops@bffdbf000 {
+		compatible = "ramoops";
+		reg = <0x0b 0xffdbf000 0x00 0x240000>;
+		record-size = <0>;
+		console-size = <0x40000>;
+		pmsg-size = <0x200000>;
+		mem-type = <2>;
+	};
+};
 
 &soc {
 	oplus_rf_cable: oplus_rf_cable {

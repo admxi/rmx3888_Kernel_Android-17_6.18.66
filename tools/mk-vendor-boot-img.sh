@@ -34,6 +34,13 @@ if [ -n "$STOCK" ]; then
             ARGS[$((i + 1))]="$DTB"
             replaced=1
         fi
+        # 原厂 vendor_cmdline 自带 nosoftlockup；调试内核要能锁死触发 panic 写 pstore
+        if [ "${ARGS[$i]}" = "--vendor_cmdline" ] && [ $((i + 1)) -lt ${#ARGS[@]} ]; then
+            local_cmd="${ARGS[$((i + 1))]}"
+            local_cmd="${local_cmd//nosoftlockup /}"
+            local_cmd="${local_cmd% nosoftlockup}"
+            ARGS[$((i + 1))]="$local_cmd"
+        fi
     done
     [ "$replaced" = 1 ] || { echo "错误：原厂 vendor_boot 中没找到 --dtb" >&2; exit 1; }
     python3 "$ROOT/tools/mkbootimg.py" --vendor_boot "$OUT" "${ARGS[@]}"

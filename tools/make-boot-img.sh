@@ -5,9 +5,9 @@
 #   tools/make-boot-img.sh <Image> <输出 boot.img> [ramoops_mem_address]
 #
 # 说明:
-#   - 第 3 个参数可选：原厂内核的 /proc/iomem 里 ramoops 区域的起始物理地址
-#     （例如 0xa5000000）。传了就会写进 cmdline 的 ramoops.mem_address=，
-#     强制本内核与原厂 6.1 内核使用同一块 ramoops 内存。
+#   - DTB 已内置 &reserved_memory/ramoops@bffdbf000（固定原厂地址/布局），
+#     正常打包不要传第 3 个参数；只有用不含 ramoops 节点的旧 DTB 时才可传
+#     ramoops.mem_address 作为回退（同时会覆盖/重复 DT 节点，不推荐）。
 #   - 参数随镜像带 panic=10 / oops=panic / 锁死即 panic，用于抓 pstore 日志。
 set -euo pipefail
 
@@ -19,7 +19,7 @@ KERNEL="$(realpath "$KERNEL")"
 OUT="$(realpath -m "$OUT")"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 
-CMD="console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic softlockup_panic=1 hardlockup_panic=1 panic_on_warn=1 initcall_debug printk.time=1"
+CMD="console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic softlockup_panic=1 hardlockup_panic=1 panic_on_warn=1 initcall_debug printk.time=1 pstore.backend=ramoops"
 if [ -n "$RADDR" ]; then
     CMD="$CMD ramoops.mem_address=$RADDR ramoops.mem_size=0x240000 ramoops.record_size=0 ramoops.console_size=0x40000 ramoops.pmsg_size=0x200000 ramoops.mem_type=2"
 fi
@@ -32,7 +32,7 @@ python3 tools/mkbootimg.py \
     --kernel "$KERNEL" \
     --ramdisk "$EMPTY" \
     --header_version 4 \
-    --os_version 17.0.0 --os_patch_level 2026-12 \
+    --os_version 14.0.0 --os_patch_level 2026-10 \
     --cmdline "$CMD" \
     --output "$OUT"
 

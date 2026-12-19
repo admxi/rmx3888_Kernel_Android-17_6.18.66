@@ -1681,6 +1681,19 @@
 		sym-1654 { phandle = <0x10676>; status = "disabled"; };
 		sym-1655 { phandle = <0x10677>; status = "disabled"; };
 		sym-1656 { phandle = <0x10678>; status = "disabled"; };
+		sym-1657 { phandle = <0x10679>; status = "disabled"; };
+		sym-1658 { phandle = <0x1067a>; status = "disabled"; };
+		sym-1659 { phandle = <0x1067b>; status = "disabled"; };
+		sym-1660 { phandle = <0x1067c>; status = "disabled"; };
+		sym-1661 { phandle = <0x1067d>; status = "disabled"; };
+		sym-1662 { phandle = <0x1067e>; status = "disabled"; };
+		sym-1663 { phandle = <0x1067f>; status = "disabled"; };
+		sym-1664 { phandle = <0x10680>; status = "disabled"; };
+		sym-1665 { phandle = <0x10681>; status = "disabled"; };
+		sym-1666 { phandle = <0x10682>; status = "disabled"; };
+		sym-1667 { phandle = <0x10683>; status = "disabled"; };
+		sym-1668 { phandle = <0x10684>; status = "disabled"; };
+		sym-1669 { phandle = <0x10685>; status = "disabled"; };
 	};
 
 	__symbols__ {
@@ -3341,5 +3354,18 @@
 		xbl_aop_merged_mem = "/rmx3888-dtbo-symbols/sym-1654";
 		xbl_dt_log_merged_mem = "/rmx3888-dtbo-symbols/sym-1655";
 		xo_board = "/rmx3888-dtbo-symbols/sym-1656";
+		audio_gpr = "/rmx3888-dtbo-symbols/sym-1657";
+		lpass_audio_hw_vote = "/rmx3888-dtbo-symbols/sym-1658";
+		lpass_cdc = "/rmx3888-dtbo-symbols/sym-1659";
+		lpass_core_hw_vote = "/rmx3888-dtbo-symbols/sym-1660";
+		lpi_tlmm = "/rmx3888-dtbo-symbols/sym-1661";
+		nfc_enable_active = "/rmx3888-dtbo-symbols/sym-1662";
+		nfc_enable_suspend = "/rmx3888-dtbo-symbols/sym-1663";
+		nfc_int_active = "/rmx3888-dtbo-symbols/sym-1664";
+		nfc_int_suspend = "/rmx3888-dtbo-symbols/sym-1665";
+		qupv3_hub_i2c7_sda_active = "/rmx3888-dtbo-symbols/sym-1666";
+		qupv3_se3_i2c_sda_active = "/rmx3888-dtbo-symbols/sym-1667";
+		spf_core_platform = "/rmx3888-dtbo-symbols/sym-1668";
+		stub_codec = "/rmx3888-dtbo-symbols/sym-1669";
 	};
 };

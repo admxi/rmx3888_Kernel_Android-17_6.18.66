@@ -8,10 +8,21 @@ on:
       - 'docs/**'
       - '**.md'
 
+concurrency:
+  group: build-rmx3888-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 180
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_MAXSIZE: 2G
+      CCACHE_COMPILERCHECK: content
+      CCACHE_SLOPPINESS: time_macros,include_file_mtime
+      CCACHE_NOHASHDIR: "1"
+      CCACHE_BASEDIR: ${{ github.workspace }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,12 +32,13 @@ jobs:
           sudo apt-get install -y -qq clang lld llvm bc bison flex \
             libssl-dev libelf-dev libdw-dev dwarves cpio rsync zstd ccache cmake libbpf-dev zlib1g-dev
 
-      - name: ccache
+      - name: ccache 缓存（每次 run 保存新 key，restore 最近一次）
         uses: actions/cache@v4
         with:
-          path: ~/.ccache
-          key: cc-v1
-          restore-keys: cc-
+          path: ${{ github.workspace }}/.ccache
+          key: ccache-${{ runner.os }}-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ccache-${{ runner.os }}-v2-
 
       - name: 构建 pahole 1.27（恢复 BTF 支持）
         run: |
@@ -38,14 +50,14 @@ jobs:
           sudo ldconfig
           pahole --version
 
-      - name: 编译 GKI Image + dtb
+      - name: 编译 GKI Image + dtb（ccache + 全线程）
         run: |
-          export CC="ccache clang"
-          ccache --max-size=3G
+          ccache --version
+          ccache -s
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             gki_defconfig
-          # RMX3888 平台配置：SM8650 基础设施 + 显示链路 + vendor 驱动
+          # RMX3888 平台配置：SM8650 基础设施 + 显示链路 + vendor 驱动 + pstore/调试
           scripts/kconfig/merge_config.sh -m .config arch/arm64/configs/rmx3888.fragment
           scripts/config --enable DRM_PANEL_RMX3888 --module OPLUS_VIBRATOR_AW8697
           # sm8650 用 4nm DSI PHY（在 dsi_phy_7nm.c 内），裁掉老平台 PHY
@@ -55,8 +67,9 @@ jobs:
                          --disable DRM_MSM_DSI_14NM_PHY \
                          --disable DRM_MSM_DSI_10NM_PHY
           make ARCH=arm64 LLVM=1 -j"$(nproc)" olddefconfig
-          grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=|CONFIG_DRM_CLIENT_LOG=|CONFIG_DRM_CLIENT_DEFAULT_LOG=|CONFIG_SM_GCC_8650=|CONFIG_SM_DISPCC_8550=' .config
+          grep -E 'CONFIG_DRM_MSM=|CONFIG_DRM_PANEL_RMX3888=|CONFIG_DRM_CLIENT_LOG=|CONFIG_DRM_CLIENT_DEFAULT_LOG=|CONFIG_SM_GCC_8650=|CONFIG_SM_DISPCC_8550=|CONFIG_PSTORE=|CONFIG_PSTORE_RAM=|CONFIG_PSTORE_CONSOLE=|CONFIG_PSTORE_PMSG=|CONFIG_BOOTPARAM_SOFTLOCKUP_PANIC=|CONFIG_BOOTPARAM_HARDLOCKUP_PANIC=|CONFIG_BOOTPARAM_HUNG_TASK_PANIC=' .config
           make ARCH=arm64 LLVM=1 -j"$(nproc)" \
+            CC="ccache clang" \
             KBUILD_BUILD_USER=github KBUILD_BUILD_HOST=rmx3888 \
             Image dtbs
           ls -lh arch/arm64/boot/Image
@@ -67,34 +80,27 @@ jobs:
           txt = subprocess.check_output(['scripts/dtc/dtc', '-I', 'dtb', '-O', 'dts', dtb],
                                         stderr=subprocess.DEVNULL).decode()
           assert 'qcom,board-id' in txt and '__symbols__' in txt
-          for sym in ('L13B', 'sde_dsi_active', 'soc', 'arch_timer'):
+          assert 'ramoops@bffdbf000' in txt and 'console-size' in txt and 'pmsg-size' in txt
+          for sym in ('L13B', 'sde_dsi_active', 'soc', 'arch_timer', 'audio_gpr',
+                      'lpass_cdc', 'lpi_tlmm', 'nfc_enable_active',
+                      'qupv3_hub_i2c7_sda_active', 'qupv3_se3_i2c_sda_active',
+                      'spf_core_platform', 'stub_codec'):
               assert f'{sym} = "/rmx3888-dtbo-symbols/' in txt, sym
-          print('rmx3888 dtb: board-id + dtbo placeholder symbols OK')
+          print('rmx3888 dtb: board-id + ramoops + dtbo placeholder symbols OK')
           PY
+          ccache -s
 
       - name: 编译 OPPO vendor 模块
         run: |
-          make ARCH=arm64 LLVM=1 modules_prepare
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" CC="ccache clang" modules_prepare
           # msm/panel-rmx3888 已改为内置（见 fragment），这里只剩 OPPO 振动等 vendor 模块
-          make ARCH=arm64 LLVM=1 -j"$(nproc)" KBUILD_MODPOST_WARN=1 M=drivers/oplus modules
+          make ARCH=arm64 LLVM=1 -j"$(nproc)" CC="ccache clang" KBUILD_MODPOST_WARN=1 M=drivers/oplus modules
           find drivers/oplus -name '*.ko' -exec ls -lh {} \;
           SIZE_MB=128 ./tools/mk-vendor-dlkm.sh drivers/oplus vendor_dlkm.img
 
-      - name: 打包 boot.img（header v4）
+      - name: 打包 boot.img（header v4，带 ramoops 调试参数）
         run: |
-          mkdir -p bootimg && cd bootimg
-          # 空 ramdisk（v4 header 允许 ramdisk_size=0；真机刷写需替换为 GKI ramdisk）
-          : > ramdisk.img
-          python3 ../tools/mkbootimg.py \
-            --kernel ../arch/arm64/boot/Image \
-            --ramdisk ramdisk.img \
-            --header_version 4 \
-            --os_version 17.0.0 --os_patch_level 2026-12 \
-            --cmdline "console=ttyMSM0,115200n8 androidboot.hardware=qcom console=drm_log drm_client_lib.active=log ignore_loglevel panic=10 oops=panic" \
-            --output boot.img
-          ls -lh boot.img
-          python3 ../tools/unpack_bootimg.py --boot_img boot.img | head -20
-          cp boot.img ../boot-rmx3888-6.18.66.img
+          ./tools/make-boot-img.sh arch/arm64/boot/Image boot-rmx3888-6.18.66.img
 
       - name: 打包 vendor_boot.img（6.18 RMX3888 DTB）
         run: |
@@ -107,6 +113,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: rmx3888-6.18.66-${{ github.run_number }}
+          include-hidden-files: true
           path: |
             arch/arm64/boot/Image
             arch/arm64/boot/dts/qcom/sm8650-rmx3888.dtb
