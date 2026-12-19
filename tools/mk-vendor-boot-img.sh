@@ -58,4 +58,4 @@ else
 fi
 
 ls -lh "$OUT"
-python3 "$ROOT/tools/unpack_bootimg.py" --boot_img "$OUT" | head -25
+python3 "$ROOT/tools/unpack_bootimg.py" --boot_img "$OUT" --out "$TMP/inspect" | head -25

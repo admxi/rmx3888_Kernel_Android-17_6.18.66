@@ -22,11 +22,13 @@ OUT="$(realpath -m "$OUT")"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 mkdir -p "$OUT"
 
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
 cd "$ROOT"
 ./tools/make-boot-img.sh "$IMAGE" "$OUT/boot-rmx3888-6.18.66-ramoops.img"
 ./tools/mk-vendor-boot-img.sh "$DTB" "$OUT/vendor_boot-rmx3888-6.18.66-full.img" "$STOCK_VB"
 
 echo "== 校验 =="
 sha256sum "$OUT"/*.img
-python3 tools/unpack_bootimg.py --boot_img "$OUT/boot-rmx3888-6.18.66-ramoops.img" | grep -E 'kernel_size|ramdisk size|header version|command line'
-python3 tools/unpack_bootimg.py --boot_img "$OUT/vendor_boot-rmx3888-6.18.66-full.img" | head -25
+python3 tools/unpack_bootimg.py --boot_img "$OUT/boot-rmx3888-6.18.66-ramoops.img" --out "$TMP/boot" | grep -E 'kernel_size|ramdisk size|header version|command line'
+python3 tools/unpack_bootimg.py --boot_img "$OUT/vendor_boot-rmx3888-6.18.66-full.img" --out "$TMP/vb" | head -25

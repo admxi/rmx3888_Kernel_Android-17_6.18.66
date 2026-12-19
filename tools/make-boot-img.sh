@@ -25,7 +25,8 @@ if [ -n "$RADDR" ]; then
 fi
 
 EMPTY="$(mktemp)"
-trap 'rm -f "$EMPTY"' EXIT
+INFO_OUT="$(mktemp -d)"
+trap 'rm -f "$EMPTY"; rm -rf "$INFO_OUT"' EXIT
 
 cd "$ROOT"
 python3 tools/mkbootimg.py \
@@ -38,4 +39,4 @@ python3 tools/mkbootimg.py \
 
 ls -lh "$OUT"
 echo "== cmdline =="
-python3 tools/unpack_bootimg.py --boot_img "$OUT" | grep -E 'kernel_size|ramdisk size|header version|command line'
+python3 tools/unpack_bootimg.py --boot_img "$OUT" --out "$INFO_OUT" | grep -E 'kernel_size|ramdisk size|header version|command line'
